@@ -1,7 +1,9 @@
+/* Background for the Contents of the Webpage */
 body {
     background-color: aqua;
 }
 
+/* Used for the Display of the Title */
 #label {
     color: black;
     width: fit-content;
@@ -9,6 +11,7 @@ body {
     text-decoration: underline;
 }
 
+/* Used for Designing the 7-segment digits with flex and adjusted in Rows*/
 .digits {
     display: flex;
     gap: 10px;
@@ -20,29 +23,35 @@ body {
     margin-top: 10%;
 }
 
+/* Used for designing the separators which is vital */
 .separator{
     font-size: 100px;
     align-items: center;
 }
 
+/* Blink Animation for the Separator Colons (Needed help with this) */
 .separator.blink {
-    animation: blink 0.9s step-start infinite;
+    animation: blink 0.8s step-start infinite;
 }
 
+/* Triggered for the Separator when clinking (Needed help with this) */
 @keyframes blink {
     50% {opacity: 0;}
 }
 
+/* Displayed each section for Hours, Minutes and Seconds */
 .hours, .minutes, .seconds, .millieseconds {
     display: flex;
     flex-direction: row;
     gap: 15px;
 }
 
-.millieseconds {
-    transform: scale(0.9);
+/* Reduced the Size for Hours and Milliseconds Display */
+.millieseconds, .hours {
+    transform: scale(0.8);
 }
 
+/* Displaying the 7-segment digits and size so all parts come together */
 .seven-segment-digit {
     position: relative;
     width: 100px;
@@ -51,10 +60,11 @@ body {
 
 .segment {
     background-color: black;
-    opacity: 0.1;
+    opacity: 0.05;
     position: absolute;
 }
 
+/* Used when showing each particular digit  */
 .segment.on {
     opacity: 1;
 }

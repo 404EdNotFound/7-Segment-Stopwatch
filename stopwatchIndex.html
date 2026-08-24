@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--Header Tag for Title and charset requierd for displaying the webpage!-->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StopWatch</title>
-    <link rel="stylesheet" href="stopwatchStyles.css">
+    <link rel="stylesheet" href="stopwatchStyles.css"> <!-- Used for Linking CSS Files existing in the same directory-->
 </head>
-<body>
 
+<!-- Body Section for displaying the contents of the 7-Segment Display -->
+<body>
+    <!-- Section for Title -->
     <section id="label">
         <div class="title">
             <h1>Stopwatch</h1>
         </div>
     </section>
 
+    <!-- Section for Displaying each Digit seprated with Hours, Minutes and Seconds (total of 8 digits were used) -->
     <section id="stopwatch">
         <div class="digits">
             <div class="hours">
@@ -112,11 +116,13 @@
         </div>
     </section>
 
+    <!-- Buttons used for Starting and Resetting the Time -->
     <section id="button">
         <button class="button" id="startButton" onclick="startTime()">Start</button>
         <button class="button" id="resetButton" onclick="resetTime()">Reset</button>
     </section>
 
+    <!-- Script Tag linked for JavaScript in the same directory -->
     <script src="stopwatchScript.js"></script>
     
 </body>

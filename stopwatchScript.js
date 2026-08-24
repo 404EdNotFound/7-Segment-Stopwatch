@@ -65,7 +65,7 @@ function displayTime() {
     numberString = hours.toString().padStart(2, "0") + minutes.toString().padStart(2, "0") + seconds.toString().padStart(2, "0") + millieseconds.toString().slice(0, 3).padStart(3, "0") // Fixed the logical error with millieseconds with help
 
     for (let i = 0; i < numberString.length; i++) {
-        let digit = parseInt(numberString[i])
+        let digit = parseInt(numberString[i]) // converts the digit into its 7-segment display
         let supply = document.querySelector(`#digit-${i}`)
         if (!supply) continue
         let segments = supply.querySelectorAll(".segment")
@@ -76,6 +76,7 @@ function displayTime() {
 
         const lights = digits[digit]
 
+        // Triggers each part with its corresponding digit
         lights.forEach(part => {
             const targetDigit = supply.querySelector(`.segment.${part}`)
             if (targetDigit) {
@@ -85,6 +86,7 @@ function displayTime() {
     }
 }
 
+// Event Triggers for starting the Stopwatch
 document.addEventListener("keydown", (e) => {
     if (e.key == " ") {
         startTime()
@@ -95,5 +97,5 @@ document.addEventListener("keydown", (e) => {
     }
 })
 
-setInterval(updateTime, 10)
-document.addEventListener("DOMContentLoaded", () => {displayTime()})
+setInterval(updateTime, 10) // Updating the Stopwatch after 10 millieseconds
+document.addEventListener("DOMContentLoaded", () => {displayTime()}) // Displays all the content when the site is loaded
